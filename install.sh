@@ -2,15 +2,19 @@
 
 set -e
 
-DOTFILES="$HOME/.dotfiles"
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 link() {
   local src="$DOTFILES/$1"
   local dest="$2"
 
   if [ -L "$dest" ]; then
-    echo "already linked: $dest"
-    return
+    if [ "$(readlink "$dest")" = "$src" ]; then
+      echo "already linked: $dest"
+      return
+    fi
+    echo "relinking: $dest (was $(readlink "$dest"))"
+    rm "$dest"
   fi
 
   if [ -e "$dest" ]; then
