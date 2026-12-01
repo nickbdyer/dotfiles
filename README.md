@@ -16,7 +16,7 @@ Personal macOS dotfiles for zsh, vim, neovim, and tmux.
 ## Install
 
 ```sh
-git clone https://github.com/nickbdyer/.dotfiles ~/code/dotfiles
+git clone https://github.com/nickbdyer/dotfiles ~/code/dotfiles
 ~/code/dotfiles/install.sh
 ```
 
