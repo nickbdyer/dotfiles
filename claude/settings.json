@@ -40,6 +40,7 @@
     }
   },
   "effortLevel": "high",
+  "theme": "auto",
   "agentPushNotifEnabled": true,
-  "model": "opus[1m]"
+  "autoUpdatesChannel": "stable"
 }
